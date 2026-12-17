@@ -56,7 +56,8 @@ trickclick/
 │   ├── sms_dataset.json       # Etiketli SMS test seti (evaluate.py için)
 │   └── settings.json          # Görünüm ayarları (Kaydet'e basınca oluşur)
 ├── tests/
-│   └── test_core.py           # pytest testleri
+│   ├── test_core.py           # Analiz motoru testleri (pytest)
+│   └── test_api.py            # Mobil sunucu (api.py) testleri
 ├── evaluate.py                # Gerçek SMS test setiyle doğruluk ölçümü
 ├── requirements.txt
 └── .env.example
@@ -126,6 +127,8 @@ Wi-Fi IP'si kullanılır (ör. `http://192.168.1.20:8000`); iki cihaz aynı ağd
 | Örnek mesajların metni | `app.py` | `EXAMPLES` sözlüğü |
 | Ekrandaki yazılar | `app.py` | `show_result()` ve `analysis_page()` |
 | Sözlük kelimeleri, kalıplar | `data/threat_dictionary.json` | veya Yönetim Paneli → Tehdit Sözlüğü |
+| Yanlış alarm veren kelimeler ("paragraf", "tutarlı"...) | `data/threat_dictionary.json` | `exceptions` listesi veya Yönetim Paneli → Tehdit Sözlüğü → İstisnalar |
+| İnternetten kontrol edilen en fazla link sayısı | `trickclick/analyzer.py` | `MAX_ONLINE_URLS` |
 | Risk eşikleri (25 / 60) | `trickclick/analyzer.py` | `_level()` |
 | Link işaretlerinin puanları | `trickclick/analyzer.py` | `check_url_flags()` |
 | Kombinasyon kuralı puanı | `trickclick/analyzer.py` | `COMBO_POINTS` |
@@ -180,5 +183,9 @@ Testler internete çıkmaz; link açma ve VirusTotal için sahte nesneler kullan
 
 - JavaScript ile yönlendirme yapan bazı kısa linkler çözülemeyebilir (sadece HTTP yönlendirmeleri takip edilir).
 - Ücretsiz VirusTotal anahtarının istek sınırı vardır; ilk kez görülen linklerin sonucu birkaç dakika sürebilir.
+- Güvenlik için yerel ağa giden linkler (`localhost`, `192.168.x.x`, `10.x.x.x`...) açılmaz; böylece `api.py`
+  aynı ağdaki biri tarafından iç ağdaki cihazlara istek göndermek için kullanılamaz.
+- Bir mesajda çok link varsa cevap gecikmesin diye sadece ilk 3 tanesi açılıp VirusTotal'a sorulur.
+- `api.py` şifresiz çalışır; aynı Wi-Fi'daki herkes kullanabilir. Sadece güvendiğiniz ağlarda çalıştırın.
 - `official_domains` listesindeki resmi alan adları sunumdan önce tek tek kontrol edilmelidir.
 - Fikirler: eğitim modu (örnek mesajlarla quiz), sözlüğe yeni kelime öneren istatistikler.
