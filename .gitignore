@@ -18,4 +18,5 @@ venv/
 # Editör
 .vscode/
 .idea/
+*.iml
 .DS_Store
