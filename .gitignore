@@ -1,11 +1,12 @@
 # Gizli bilgiler
 .env
+local.properties
 
-# Çalışırken oluşan veri dosyaları (sözlük hariç)
-data/reports.json
-data/stats.json
-data/*.tmp
-data/*.lock
+# Web sürümü: çalışırken oluşan veri dosyaları (sözlük hariç)
+web-surumu/data/reports.json
+web-surumu/data/stats.json
+web-surumu/data/*.tmp
+web-surumu/data/*.lock
 
 # Python
 __pycache__/
@@ -16,4 +17,5 @@ venv/
 
 # Editör
 .vscode/
+.idea/
 .DS_Store
