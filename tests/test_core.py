@@ -6,7 +6,8 @@ nesneler kullanır. Böylece her zaman aynı sonucu verir.
 
 import pytest
 
-from trickclick.analyzer import DANGEROUS, SAFE, SUSPICIOUS, analyze_message, check_url_flags
+from trickclick.analyzer import (DANGEROUS, MAX_ONLINE_URLS, SAFE, SUSPICIOUS, analyze_message,
+                                 check_url_flags)
 from trickclick.storage import load_dictionary
 from trickclick.text_utils import normalize, turkish_lower
 from trickclick.threat_analyzer import ThreatAnalyzer
@@ -149,6 +150,20 @@ def test_scam_message_is_dangerous(dictionary):
     assert r.level == DANGEROUS
     assert r.urls[0].domain == "ptt-teslimat.xyz"
     assert any("Gizlenmiş hedef" in s for s in r.steps)
+
+
+def test_only_first_links_are_checked_online(dictionary):
+    opened = []
+
+    def counting_resolver(url):
+        opened.append(url)
+        return ResolveResult(url, url, [url])
+
+    sms = "Linkler: a1.xyz b2.xyz c3.xyz d4.xyz e5.xyz"
+    r = analyze_message(sms, dictionary, vt_client=FakeVT(0), resolver=counting_resolver)
+    assert len(r.urls) == 5 and len(opened) == MAX_ONLINE_URLS
+    assert r.urls[-1].vt is None and r.urls[-1].flags  # Açılmayan link yine de adresinden incelenir
+    assert any("sadece ilk" in s for s in r.steps)
 
 
 def test_normal_message_is_safe(dictionary):

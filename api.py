@@ -71,7 +71,8 @@ def create_app(vt_client=None, resolver=None) -> Flask:
     app.json.ensure_ascii = False  # Türkçe karakterler bozulmasın
 
     if vt_client is None:
-        vt_client = VirusTotalClient(os.getenv("VIRUSTOTAL_API_KEY"))
+        # Telefon cevabı beklerken zaman aşımına düşmesin diye bekleme süreleri web sitesinden kısa
+        vt_client = VirusTotalClient(os.getenv("VIRUSTOTAL_API_KEY"), timeout=8, poll_wait=4)
 
     @app.get("/health")
     def health():

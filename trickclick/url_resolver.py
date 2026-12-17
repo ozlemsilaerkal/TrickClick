@@ -56,7 +56,7 @@ def _allowed(url: str, host_check) -> bool:
     return parsed.scheme in ("http", "https") and host_check(parsed.hostname or "")
 
 
-def resolve_url(url: str, timeout: float = 5, max_redirects: int = 10,
+def resolve_url(url: str, timeout: float = 5, max_redirects: int = 6,
                 session=None, host_check=is_public_host) -> ResolveResult:
     """Linki yönlendirmeleri takip ederek son adresine kadar açar.
 

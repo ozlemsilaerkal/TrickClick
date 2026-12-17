@@ -11,7 +11,8 @@ import java.net.URL
  * Bu fonksiyonlar ağa çıktığı için ana thread'de değil, arka planda çağrılmalı.
  */
 object TrickClickApi {
-    private const val TIMEOUT_MS = 25_000  // Kısa link açma + VirusTotal birkaç saniye sürebilir
+    private const val CONNECT_TIMEOUT_MS = 10_000  // Sunucuya bağlanma
+    private const val READ_TIMEOUT_MS = 60_000     // Cevap bekleme: kısa link açma + VirusTotal (3 linke kadar) sürebilir
 
     fun health(baseUrl: String): JSONObject = request("GET", "$baseUrl/health", null)
 
@@ -29,8 +30,8 @@ object TrickClickApi {
         val conn = URL(url).openConnection() as HttpURLConnection
         try {
             conn.requestMethod = method
-            conn.connectTimeout = TIMEOUT_MS
-            conn.readTimeout = TIMEOUT_MS
+            conn.connectTimeout = CONNECT_TIMEOUT_MS
+            conn.readTimeout = READ_TIMEOUT_MS
             conn.setRequestProperty("Accept", "application/json")
             if (body != null) {
                 conn.doOutput = true

@@ -191,6 +191,9 @@ def _build_steps(tactics: list[TacticMatch], urls: list[UrlReport], text: str = 
     return steps
 
 
+MAX_ONLINE_URLS = 3  # İnternetten açılıp VirusTotal'a sorulan en fazla link sayısı
+
+
 def analyze_message(text: str, dictionary: dict, vt_client=None,
                     resolver=resolve_url, follow_links: bool = True) -> AnalysisResult:
     """Bir SMS metnini baştan sona analiz eder.
@@ -202,14 +205,16 @@ def analyze_message(text: str, dictionary: dict, vt_client=None,
     score = min(sum(t.points for t in tactics), 60)  # Metinden en fazla 60 puan
 
     reports = []
-    for url in extract_urls(text):
-        res = resolver(url) if follow_links else ResolveResult(url, url, [url])
+    for i, url in enumerate(extract_urls(text)):
+        # Çok linkli mesajlarda cevap gecikmesin diye sadece ilk birkaç link internetten kontrol edilir
+        online = follow_links and i < MAX_ONLINE_URLS
+        res = resolver(url) if online else ResolveResult(url, url, [url])
         final = res.final_url
         flags = check_url_flags(url, dictionary)
         if final != url:  # Gerçek adresi de kontrol et (aynı uyarıyı iki kez ekleme)
             seen = {f[0] for f in flags}
             flags += [f for f in check_url_flags(final, dictionary) if f[0] not in seen]
-        vt = vt_client.check_url(final) if vt_client else None
+        vt = vt_client.check_url(final) if vt_client and online else None
         reports.append(UrlReport(url, final, get_domain(final), res.chain,
                                  res.error, flags, vt, official=is_official(final, dictionary)))
 
@@ -218,4 +223,8 @@ def analyze_message(text: str, dictionary: dict, vt_client=None,
     # Tüm linkler resmi adreslere gidiyorsa ve VirusTotal'da zararlı çıkmadıysa puanı düşür
     discount = OFFICIAL_DISCOUNT if reports and all(r.official and _vt_points(r.vt) == 0 for r in reports) else 0
     score = max(0, min(score + url_score + combo - discount, 100))
-    return AnalysisResult(text, tactics, reports, score, _level(score), _build_steps(tactics, reports, text))
+    steps = _build_steps(tactics, reports, text)
+    if follow_links and len(reports) > MAX_ONLINE_URLS:
+        steps.append(f"**Not:** Mesajda {len(reports)} link var. Hızlı cevap verebilmek için sadece ilk "
+                     f"{MAX_ONLINE_URLS} tanesi açılıp VirusTotal'a soruldu; diğerlerinin sadece adresi incelendi.")
+    return AnalysisResult(text, tactics, reports, score, _level(score), steps)
