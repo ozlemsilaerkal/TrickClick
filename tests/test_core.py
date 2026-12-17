@@ -315,16 +315,22 @@ def test_official_link_does_not_hide_fake_one(dictionary):
 def test_concurrent_writes_do_not_lose_records(tmp_path):
     stats_file, reports_file = tmp_path / "stats.json", tmp_path / "reports.json"
 
+    errors = []
+
     def work():
-        for _ in range(25):
-            storage.record_analysis("safe", path=stats_file)
-            storage.add_report("mesaj", "safe", path=reports_file)
+        try:
+            for _ in range(25):
+                storage.record_analysis("safe", path=stats_file)
+                storage.add_report("mesaj", "safe", path=reports_file)
+        except Exception as exc:  # İş parçacığındaki hata testte görünsün
+            errors.append(exc)
 
     threads = [threading.Thread(target=work) for _ in range(4)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
+    assert errors == []
     assert storage.load_stats(stats_file)["total"] == 100
     reports = storage.load_reports(reports_file)
     assert len(reports) == 100 and len({r["id"] for r in reports}) == 100

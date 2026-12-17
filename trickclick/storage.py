@@ -54,13 +54,14 @@ def _locked(path: Path):
         try:
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError):
+            # PermissionError: Windows'ta kilit dosyası o an başka biri tarafından siliniyorsa gelir
             try:
                 if time.time() - lock.stat().st_mtime > LOCK_STALE:
                     lock.unlink(missing_ok=True)
                     continue
-            except FileNotFoundError:
-                continue
+            except OSError:
+                pass  # Kilit dosyası bu arada silindi veya erişilemiyor: biraz bekleyip tekrar dene
             if time.monotonic() > deadline:
                 raise TimeoutError(f"{path.name} dosyası başka bir işlem tarafından kullanılıyor.")
             time.sleep(0.05)
