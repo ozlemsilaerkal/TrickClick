@@ -81,7 +81,8 @@ def _write(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     # Her yazma kendi geçici dosyasını kullanır; iki program aynı .tmp dosyasına yazmasın
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    # newline="\n": Windows'ta da satır sonları değişmesin (git'te tüm dosya değişmiş görünmesin)
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     for attempt in range(20):
         try:
             tmp.replace(path)  # Yazma yarıda kalırsa dosya bozulmasın diye

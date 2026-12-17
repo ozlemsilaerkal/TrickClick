@@ -65,6 +65,24 @@ def test_no_false_positive_on_normal_text(dictionary):
     assert ThreatAnalyzer(dictionary).analyze("Ders arasında kantine gidelim mi?") == []
 
 
+@pytest.mark.parametrize("sms", [
+    "Son paragrafı tutarlı yazmışsın, parantezleri de düzelt",
+    "Haftaya Cezayir'e gidiyoruz, depoyu dolarak çıkarız",
+])
+def test_exceptions_prevent_prefix_false_positives(dictionary, sms):
+    assert ThreatAnalyzer(dictionary).analyze(sms) == []
+
+
+def test_exceptions_keep_real_matches(dictionary):
+    found = {m.tactic_id for m in ThreatAnalyzer(dictionary).analyze("Paranız iade edilecek, ödenecek tutarı yatırın")}
+    assert {"reward", "money"} <= found
+
+
+def test_exception_does_not_block_short_exact_word():
+    d = {"tactics": {"x": {"label": "X", "keywords": ["kod"]}}, "exceptions": ["kodlama"]}
+    assert ThreatAnalyzer(d).analyze("kod gönderildi")[0].keywords == ["kod"]
+
+
 # ---------------- url flags
 def test_brand_impersonation_flag(dictionary):
     flags = check_url_flags("http://ptt-kargo-takip.xyz/a", dictionary)

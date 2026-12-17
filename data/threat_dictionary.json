@@ -330,5 +330,19 @@
     "sgk": [
       "sgk.gov.tr"
     ]
-  }
+  },
+  "exceptions": [
+    "paragraf",
+    "paralel",
+    "parantez",
+    "paraşüt",
+    "tutarlı",
+    "tutarak",
+    "dolarak",
+    "cezayir",
+    "icraat",
+    "garantili",
+    "görevli",
+    "uyarıcı"
+  ]
 }

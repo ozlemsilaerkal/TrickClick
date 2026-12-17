@@ -217,6 +217,16 @@ def dictionary_tab():
         storage.save_dictionary(data)
         st.success(f"'{tactic['label']}' güncellendi ({len(tactic['keywords'])} kelime).")
 
+    with st.expander("🚫 İstisnalar (yanlış alarm veren kelimeler)"):
+        st.write("Sözlükteki kelimeler ek almış hâlleriyle de eşleşir: \"para\" kelimesi \"paranız\"ı da yakalar. "
+                 "Ama bu yüzden \"paragraf\" gibi masum kelimeler de yakalanabilir. Buraya yazılan bir kelimeyle "
+                 "başlayan sözcükler eşleştirilmez. Her satıra bir kelime yazın.")
+        exceptions = st.text_area("İstisna kelimeler", "\n".join(data.get("exceptions", [])), height=200)
+        if st.button("💾 İstisnaları kaydet"):
+            data["exceptions"] = [e.strip() for e in exceptions.splitlines() if e.strip()]
+            storage.save_dictionary(data)
+            st.success(f"İstisna listesi güncellendi ({len(data['exceptions'])} kelime).")
+
 
 def reports_tab():
     reports = storage.load_reports()

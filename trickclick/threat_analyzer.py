@@ -43,6 +43,9 @@ class ThreatAnalyzer:
         self._prefix = {}   # uzun tek kelimeler: kök eşleşmesi
         self._phrases = {}  # birden çok kelimeli ifadeler ("son gün")
         self._patterns = []  # (taktik, kalıp adı, derlenmiş regex)
+        # Kök eşleşmesinin yanlış alarm verdiği kelimeler: "para" -> "paragraf", "tutar" -> "tutarlı".
+        # Mesajdaki kelime bunlardan biriyle başlıyorsa kök olarak eşleştirilmez.
+        self._exceptions = tuple(e for e in (normalize(w) for w in dictionary.get("exceptions", [])) if e)
         self._build_maps()
 
     def _build_maps(self) -> None:
@@ -68,6 +71,8 @@ class ThreatAnalyzer:
         """Bir kelimeyi sözlükte arar. Önce en uzun kökü dener."""
         if word in self._exact:
             return self._exact[word]
+        if word.startswith(self._exceptions):
+            return None
         for end in range(len(word), MIN_PREFIX_LEN - 1, -1):
             hit = self._prefix.get(word[:end])
             if hit:
