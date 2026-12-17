@@ -4,27 +4,16 @@ import android.content.Context
 import org.json.JSONArray
 
 /**
- * Basit yerel kayıt: kontrol edilen mesajlar ve sunucu adresi telefonda (SharedPreferences) saklanır.
+ * Basit yerel kayıt: kontrol edilen mesajlar telefonda (SharedPreferences) saklanır.
  * Veritabanı yerine bunu seçtik; en fazla son 100 mesajı tutuyoruz.
  */
 object Store {
     private const val PREFS = "trickclick"
     private const val KEY_MESSAGES = "messages"
-    private const val KEY_SERVER = "server_url"
     private const val MAX_MESSAGES = 100
-
-    /** Emülatör bilgisayara bu adresten ulaşır. Gerçek telefonda bilgisayarın Wi-Fi IP'si yazılır. */
-    const val DEFAULT_SERVER = "http://10.0.2.2:8000"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-
-    fun serverUrl(context: Context): String =
-        prefs(context).getString(KEY_SERVER, DEFAULT_SERVER) ?: DEFAULT_SERVER
-
-    fun setServerUrl(context: Context, url: String) {
-        prefs(context).edit().putString(KEY_SERVER, url.trim().trimEnd('/')).apply()
-    }
 
     @Synchronized
     fun all(context: Context): List<CheckedMessage> {

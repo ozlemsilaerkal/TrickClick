@@ -2,9 +2,6 @@
 <resources>
     <string name="app_name">TrickClick</string>
     <string name="tagline">Think before you click.</string>
-    <string name="server_hint">Sunucu adresi (ör. http://10.0.2.2:8000)</string>
-    <string name="save">Kaydet</string>
-    <string name="test_connection">Bağlantıyı test et</string>
     <string name="scan_inbox">Gelen kutusunu tara</string>
     <string name="manual_hint">Bir mesajı buraya yapıştırın</string>
     <string name="check">Kontrol et</string>
@@ -12,6 +9,8 @@
     <string name="empty_history">Henüz kontrol edilen mesaj yok. Yeni bir SMS geldiğinde burada görünecek.</string>
     <string name="clear">Listeyi temizle</string>
     <string name="report_wrong">Yanlış sonuç bildir</string>
+    <string name="status_vt_on">Analiz telefonda yapılır · VirusTotal açık</string>
+    <string name="status_vt_off">Analiz telefonda yapılır · VirusTotal kapalı (anahtar tanımlı değil)</string>
     <string name="channel_name">Şüpheli mesaj uyarıları</string>
     <string name="channel_desc">Şüpheli veya tehlikeli bir SMS geldiğinde haber verir</string>
 </resources>

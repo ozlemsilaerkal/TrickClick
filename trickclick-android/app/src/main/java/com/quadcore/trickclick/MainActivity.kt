@@ -24,8 +24,6 @@ import kotlin.concurrent.thread
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var serverInput: EditText
-    private lateinit var serverStatus: TextView
     private lateinit var manualInput: EditText
     private lateinit var progress: ProgressBar
     private lateinit var emptyText: TextView
@@ -45,18 +43,13 @@ class MainActivity : AppCompatActivity() {
         Notifier.createChannel(this)
 
         findViewById<TextView>(R.id.logo).text = logoText()
-        serverInput = findViewById(R.id.serverInput)
-        serverStatus = findViewById(R.id.serverStatus)
         manualInput = findViewById(R.id.manualInput)
         progress = findViewById(R.id.progress)
         emptyText = findViewById(R.id.emptyText)
 
-        serverInput.setText(Store.serverUrl(this))
-        findViewById<Button>(R.id.saveServerButton).setOnClickListener {
-            Store.setServerUrl(this, serverInput.text.toString())
-            Toast.makeText(this, "Sunucu adresi kaydedildi", Toast.LENGTH_SHORT).show()
-        }
-        findViewById<Button>(R.id.testButton).setOnClickListener { testConnection() }
+        findViewById<TextView>(R.id.engineStatus).setText(
+            if (Engine.virusTotal.enabled) R.string.status_vt_on else R.string.status_vt_off
+        )
         findViewById<Button>(R.id.checkButton).setOnClickListener { checkManual("manual") }
         findViewById<Button>(R.id.scanButton).setOnClickListener { scanInbox() }
         findViewById<Button>(R.id.clearButton).setOnClickListener {
@@ -113,22 +106,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun setBusy(busy: Boolean) {
         progress.visibility = if (busy) View.VISIBLE else View.GONE
-    }
-
-    private fun testConnection() {
-        Store.setServerUrl(this, serverInput.text.toString())
-        serverStatus.text = "Bağlanılıyor…"
-        val url = Store.serverUrl(this)
-        thread {
-            val text = try {
-                val json = TrickClickApi.health(url)
-                val vt = if (json.optBoolean("virustotal")) "açık" else "kapalı"
-                "✅ Sunucu çalışıyor. VirusTotal: $vt"
-            } catch (e: Exception) {
-                "❌ ${TrickClickApi.friendlyError(e)}"
-            }
-            runOnUiThread { serverStatus.text = text }
-        }
     }
 
     private fun checkManual(source: String) {

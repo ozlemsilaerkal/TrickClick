@@ -1,6 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+// VirusTotal API anahtarı local.properties dosyasından okunur (bu dosya GitHub'a yüklenmez):
+//     virustotal.apiKey=ANAHTARINIZ
+// Anahtar yoksa uygulama yine çalışır; sadece VirusTotal kontrolü atlanır.
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val vtApiKey: String = localProps.getProperty("virustotal.apiKey", "").trim()
 
 android {
     namespace = "com.quadcore.trickclick"
@@ -10,8 +21,13 @@ android {
         applicationId = "com.quadcore.trickclick"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
+        buildConfigField("String", "VT_API_KEY", "\"${vtApiKey.replace("\"", "")}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {

@@ -160,6 +160,18 @@ class EngineTest {
     }
 
     @Test
+    fun linksAfterTimeBudgetAreCheckedOffline() {
+        var now = 0L
+        val opened = mutableListOf<String>()
+        val r = Analyzer.analyze("Linkler: a1.xyz b2.xyz", dictionary,
+            resolver = { opened.add(it); now += 10_000; ResolveResult(it, it, listOf(it)) },
+            onlineBudgetMs = 5_000, clock = { now })
+        assertEquals(listOf("http://a1.xyz"), opened)  // İlk link 10 sn sürdü, ikincisine süre kalmadı
+        assertEquals(2, r.urls.size)
+        assertTrue(r.steps.any { "Süre yetmediği için 1 link" in it })
+    }
+
+    @Test
     fun resultJsonHasScreenFields() {
         val json = Analyzer.analyze("Hesabınız bloke edildi: garanti-guvenlik.xyz", dictionary, followLinks = false).toJson()
         for (key in listOf("score", "level", "label", "steps", "tactics", "urls", "tips")) assertTrue(key, json.has(key))

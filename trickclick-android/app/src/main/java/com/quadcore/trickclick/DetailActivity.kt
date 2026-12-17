@@ -1,5 +1,7 @@
 package com.quadcore.trickclick
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.util.TypedValue
@@ -12,7 +14,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import kotlin.concurrent.thread
 
 /**
  * Bir mesajın sonucunu ayrıntılı gösterir: seviye, puan, nedenler, linkler ve korunma önerileri.
@@ -115,16 +116,25 @@ class DetailActivity : AppCompatActivity() {
             .setTitle(R.string.report_wrong)
             .setView(input)
             .setPositiveButton("Gönder") { _, _ ->
-                val comment = input.text.toString()
-                val url = Store.serverUrl(this)
-                thread {
-                    val ok = try {
-                        TrickClickApi.report(url, m.text, m.level, comment); true
-                    } catch (e: Exception) { false }
-                    runOnUiThread {
-                        Toast.makeText(this, if (ok) "Teşekkürler, bildiriminiz alındı" else "Gönderilemedi, sunucuyu kontrol edin",
-                            Toast.LENGTH_SHORT).show()
-                    }
+                // Sunucu olmadığı için bildirim Android'in "Paylaş" menüsüyle gönderilir
+                // (e-posta, WhatsApp...). Böylece ekip yanlış sonuçları toplayıp sözlüğü düzeltebilir.
+                val comment = input.text.toString().trim()
+                val body = buildString {
+                    appendLine("TrickClick yanlış sonuç bildirimi")
+                    appendLine("Sistem sonucu: ${m.label.ifBlank { "Kontrol edilemedi" }} (${m.score}/100)")
+                    if (comment.isNotEmpty()) appendLine("Yorum: $comment")
+                    appendLine()
+                    appendLine("Mesaj:")
+                    append(m.text)
+                }
+                val send = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, "TrickClick yanlış sonuç bildirimi")
+                    .putExtra(Intent.EXTRA_TEXT, body)
+                try {
+                    startActivity(Intent.createChooser(send, getString(R.string.report_wrong)))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this, "Paylaşabilecek bir uygulama bulunamadı", Toast.LENGTH_SHORT).show()
                 }
             }
             .setNegativeButton("Vazgeç", null)

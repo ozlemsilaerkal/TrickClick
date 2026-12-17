@@ -209,6 +209,8 @@ object Analyzer {
     /**
      * Bir SMS metnini baştan sona analiz eder. İnternete çıkabildiği için arka planda çağrılmalı.
      * vtClient ve resolver testlerde internete çıkmamak için dışarıdan verilebilir.
+     * onlineBudgetMs: linkleri internetten kontrol etmeye ayrılan süre. Süre dolunca kalan linkler
+     * sadece adresinden incelenir (gelen SMS'i işlerken Android'in tanıdığı süre sınırlı olduğu için).
      */
     fun analyze(
         text: String,
@@ -216,13 +218,19 @@ object Analyzer {
         vtClient: VirusTotalClient? = null,
         resolver: (String) -> ResolveResult = { UrlResolver.resolve(it) },
         followLinks: Boolean = true,
+        onlineBudgetMs: Long = Long.MAX_VALUE,
+        clock: () -> Long = System::currentTimeMillis,
     ): AnalysisResult {
         val tactics = ThreatAnalyzer(dictionary).analyze(text)
         var score = minOf(tactics.sumOf { it.points }, MAX_TEXT_POINTS)
+        val start = clock()
+        var outOfTime = 0
 
         val reports = UrlExtractor.extractUrls(text).mapIndexed { i, url ->
             // Çok linkli mesajlarda cevap gecikmesin diye sadece ilk birkaç link internetten kontrol edilir
-            val online = followLinks && i < MAX_ONLINE_URLS
+            val inTime = clock() - start < onlineBudgetMs
+            if (followLinks && i < MAX_ONLINE_URLS && !inTime) outOfTime++
+            val online = followLinks && i < MAX_ONLINE_URLS && inTime
             val res = if (online) resolver(url) else ResolveResult(url, url, listOf(url))
             val final = res.finalUrl
             var flags = checkUrlFlags(url, dictionary)
@@ -245,6 +253,10 @@ object Analyzer {
         if (followLinks && reports.size > MAX_ONLINE_URLS) {
             steps.add("**Not:** Mesajda ${reports.size} link var. Hızlı cevap verebilmek için sadece ilk " +
                 "$MAX_ONLINE_URLS tanesi açılıp VirusTotal'a soruldu; diğerlerinin sadece adresi incelendi.")
+        }
+        if (outOfTime > 0) {
+            steps.add("**Not:** Süre yetmediği için $outOfTime link açılmadan, sadece adresinden incelendi. " +
+                "Mesajı uygulamada tekrar kontrol ederek tam sonucu görebilirsiniz.")
         }
         return AnalysisResult(text, tactics, reports, score, level(score), steps)
     }
