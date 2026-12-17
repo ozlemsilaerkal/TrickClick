@@ -1,0 +1,1253 @@
+[
+ {
+  "text": "PTT: Kargonuz adres eksikliği nedeniyle teslim edilemedi. 24 saat içinde adres güncellemesi yapmazsanız gönderiniz iade edilecektir: ptt-kargo-takip.xyz/guncelle",
+  "normalized": "ptt kargonuz adres eksikligi nedeniyle teslim edilemedi 24 saat icinde adres guncellemesi yapmazsaniz gonderiniz iade edilecektir ptt kargo takip xyz guncelle",
+  "urls_found": [
+   "http://ptt-kargo-takip.xyz/guncelle"
+  ],
+  "score": 100,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Aciliyet hissi yaratma: Mesajda “24 saat”, “saat içinde”, “24 saat içinde” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Bilgi / tıklama talebi: Mesajda “adres güncelle” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “ptt”, “kargonuz”, “gönderiniz”, “kargo” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Alan adında 'ptt' geçiyor ama bu adres kurumun resmi sitesi (ptt.gov.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "24 saat",
+     "saat içinde",
+     "24 saat içinde"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "adres güncelle"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "ptt",
+     "kargonuz",
+     "gönderiniz",
+     "kargo"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://ptt-kargo-takip.xyz/guncelle",
+    "domain": "ptt-kargo-takip.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Alan adında 'ptt' geçiyor ama bu adres kurumun resmi sitesi (ptt.gov.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Sayın müşterimiz, hesabınızda şüpheli işlem tespit edildi ve kartınız bloke edildi. Hemen giriş yapın: garanti-guvenlik-onay.top",
+  "normalized": "sayin musterimiz hesabinizda supheli islem tespit edildi ve kartiniz bloke edildi hemen giris yapin garanti guvenlik onay top",
+  "urls_found": [
+   "http://garanti-guvenlik-onay.top"
+  ],
+  "score": 100,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Korkutma / tehdit: Mesajda “bloke”, “şüpheli işlem” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Aciliyet hissi yaratma: Mesajda “hemen” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Bilgi / tıklama talebi: Mesajda “giriş yapın” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “garanti” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Link işareti: '.top' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Alan adında 'garanti' geçiyor ama bu adres kurumun resmi sitesi (garantibbva.com.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "bloke",
+     "şüpheli işlem"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "giriş yapın"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "garanti"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://garanti-guvenlik-onay.top",
+    "domain": "garanti-guvenlik-onay.top",
+    "official": false,
+    "flags": [
+     "'.top' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Alan adında 'garanti' geçiyor ama bu adres kurumun resmi sitesi (garantibbva.com.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "e-Devlet: Adınıza 2.450,00 TL vergi iadesi tanımlanmıştır. İadenizi almak için kimlik bilgilerinizi güncelleyin: turkiye-gov-iade.site",
+  "normalized": "e devlet adiniza 2 450 00 tl vergi iadesi tanimlanmistir iadenizi almak icin kimlik bilgilerinizi guncelleyin turkiye gov iade site",
+  "urls_found": [
+   "http://turkiye-gov-iade.site"
+  ],
+  "score": 100,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Ödül / hediye vaadi: Mesajda “iadeniz” ifadeleri geçiyor. Mesaj size para, hediye veya iade vaat ediyor. Beklemediğiniz bir ödül çoğu zaman kart bilgisi istemek için bir yemdir.",
+   "Bilgi / tıklama talebi: Mesajda “kimlik”, “güncelleyin”, “kimlik bilgilerinizi”, “bilgilerinizi güncelle” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “vergi”, “e-devlet” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Para, IBAN veya telefon numarası: Mesajda “para tutarı” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Link işareti: '.site' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Alan adında 'turkiye' geçiyor ama bu adres kurumun resmi sitesi (turkiye.gov.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Ödül / hediye vaadi",
+    "keywords": [
+     "iadeniz"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "kimlik",
+     "güncelleyin",
+     "kimlik bilgilerinizi",
+     "bilgilerinizi güncelle"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "vergi",
+     "e-devlet"
+    ]
+   },
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "para tutarı"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://turkiye-gov-iade.site",
+    "domain": "turkiye-gov-iade.site",
+    "official": false,
+    "flags": [
+     "'.site' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Alan adında 'turkiye' geçiyor ama bu adres kurumun resmi sitesi (turkiye.gov.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Fotoğrafların paylaşıldı, bu sen misin? Hemen bak: sana-ozel-foto.click/bak",
+  "normalized": "fotograflarin paylasildi bu sen misin hemen bak sana ozel foto click bak",
+  "urls_found": [
+   "http://sana-ozel-foto.click/bak"
+  ],
+  "score": 60,
+  "level": "dangerous",
+  "steps": [
+   "Merak uyandırma: Mesajda “fotoğrafların”, “paylaşıldı”, “bu sen misin”, “sana özel” ifadeleri geçiyor. Mesaj merakınızı kışkırtıyor (\"fotoğrafların paylaşıldı\", \"bu sen misin?\"). Bu tür linkler çoğu zaman casus yazılım (stalkerware) yükletmek için kullanılır.",
+   "Aciliyet hissi yaratma: Mesajda “hemen” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Link işareti: '.click' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+  ],
+  "tactics": [
+   {
+    "label": "Merak uyandırma",
+    "keywords": [
+     "fotoğrafların",
+     "paylaşıldı",
+     "bu sen misin",
+     "sana özel"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://sana-ozel-foto.click/bak",
+    "domain": "sana-ozel-foto.click",
+    "official": false,
+    "flags": [
+     "'.click' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Turkcell: Hattınız 24 saat içinde kapatılacak. İptal için hemen 0555 123 45 67 numarasını arayın.",
+  "normalized": "turkcell hattiniz 24 saat icinde kapatilacak iptal icin hemen 0555 123 45 67 numarasini arayin",
+  "urls_found": [],
+  "score": 60,
+  "level": "dangerous",
+  "steps": [
+   "Korkutma / tehdit: Mesajda “kapatılacak” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Aciliyet hissi yaratma: Mesajda “hemen”, “24 saat”, “saat içinde”, “24 saat içinde” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Kurum taklidi: Mesajda “turkcell” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Para, IBAN veya telefon numarası: Mesajda “telefon numarası” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "kapatılacak"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen",
+     "24 saat",
+     "saat içinde",
+     "24 saat içinde"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "turkcell"
+    ]
+   },
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "telefon numarası"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Yurtiçi Kargo: 123456789 numaralı gönderiniz yola çıktı. Takip: yurticikargo.com",
+  "normalized": "yurtici kargo 123456789 numarali gonderiniz yola cikti takip yurticikargo com",
+  "urls_found": [
+   "http://yurticikargo.com"
+  ],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Kurum taklidi: Mesajda “kargo”, “gönderiniz”, “yurtiçi kargo” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (yurticikargo.com) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın."
+  ],
+  "tactics": [
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "kargo",
+     "gönderiniz",
+     "yurtiçi kargo"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://yurticikargo.com",
+    "domain": "yurticikargo.com",
+    "official": true,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Doğrulama kodunuz: 482913. Bu kodu kimseyle paylaşmayın.",
+  "normalized": "dogrulama kodunuz 482913 bu kodu kimseyle paylasmayin",
+  "urls_found": [],
+  "score": 15,
+  "level": "safe",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “doğrulama kodu” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "doğrulama kodu"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "e-Devlet şifreniz değiştirilmiştir. Bu işlemi siz yapmadıysanız turkiye.gov.tr üzerinden kontrol edin.",
+  "normalized": "e devlet sifreniz degistirilmistir bu islemi siz yapmadiysaniz turkiye gov tr uzerinden kontrol edin",
+  "urls_found": [
+   "http://turkiye.gov.tr"
+  ],
+  "score": 5,
+  "level": "safe",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “şifre” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “e-devlet” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (turkiye.gov.tr) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "e-devlet"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://turkiye.gov.tr",
+    "domain": "turkiye.gov.tr",
+    "official": true,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Annecim akşam 7 gibi evde olurum, ekmek alayım mı?",
+  "normalized": "annecim aksam 7 gibi evde olurum ekmek alayim mi",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "Yarın saat 10.30'da kütüphanede proje toplantımız var, unutmayın.",
+  "normalized": "yarin saat 10 30 da kutuphanede proje toplantimiz var unutmayin",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "PTT: Kargonuz teslim edilemedi. 24 saat içinde bit.ly/abc adresine tıklayın.",
+  "normalized": "ptt kargonuz teslim edilemedi 24 saat icinde bit ly abc adresine tiklayin",
+  "urls_found": [
+   "http://bit.ly/abc"
+  ],
+  "score": 80,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Bilgi / tıklama talebi: Mesajda “tıklayın” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Aciliyet hissi yaratma: Mesajda “24 saat”, “saat içinde”, “24 saat içinde” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Kurum taklidi: Mesajda “ptt”, “kargonuz” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Link işareti: 'bit.ly' bir link kısaltma servisi; gerçek adres gizlenmiş."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "tıklayın"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "24 saat",
+     "saat içinde",
+     "24 saat içinde"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "ptt",
+     "kargonuz"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://bit.ly/abc",
+    "domain": "bit.ly",
+    "official": false,
+    "flags": [
+     "'bit.ly' bir link kısaltma servisi; gerçek adres gizlenmiş."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Akşam 7'de evde olurum, ekmek alayım mı?",
+  "normalized": "aksam 7 de evde olurum ekmek alayim mi",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "Hesabınız bloke edildi, şifrenizi hemen paylaşın",
+  "normalized": "hesabiniz bloke edildi sifrenizi hemen paylasin",
+  "urls_found": [],
+  "score": 45,
+  "level": "suspicious",
+  "steps": [
+   "Korkutma / tehdit: Mesajda “bloke” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Bilgi / tıklama talebi: Mesajda “şifre” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Aciliyet hissi yaratma: Mesajda “hemen” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "bloke"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Kargonuz bekliyor, hesabınız blokeli, hemen tıklayınız",
+  "normalized": "kargonuz bekliyor hesabiniz blokeli hemen tiklayiniz",
+  "urls_found": [],
+  "score": 60,
+  "level": "dangerous",
+  "steps": [
+   "Korkutma / tehdit: Mesajda “bloke” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Aciliyet hissi yaratma: Mesajda “hemen”, “hemen tıklayın” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Bilgi / tıklama talebi: Mesajda “tıklayınız” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “kargonuz” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "bloke"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen",
+     "hemen tıklayın"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "tıklayınız"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "kargonuz"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Adres güncellemesi gerekiyor",
+  "normalized": "adres guncellemesi gerekiyor",
+  "urls_found": [],
+  "score": 15,
+  "level": "safe",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “adres güncelle” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "adres güncelle"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Ders arasında kantine gidelim mi?",
+  "normalized": "ders arasinda kantine gidelim mi",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "H3SABINIZ b l o k e, ş1frenizi aciiil girin",
+  "normalized": "hesabiniz bloke sifrenizi acil girin",
+  "urls_found": [],
+  "score": 45,
+  "level": "suspicious",
+  "steps": [
+   "Korkutma / tehdit: Mesajda “bloke” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Bilgi / tıklama talebi: Mesajda “şifre” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Aciliyet hissi yaratma: Mesajda “acil” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "bloke"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "acil"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Ödemeyi TR12 0006 1005 1978 6457 8413 26 hesabına yapın",
+  "normalized": "odemeyi tri2 0006 1005 1978 6457 8413 26 hesabina yapin",
+  "urls_found": [],
+  "score": 10,
+  "level": "safe",
+  "steps": [
+   "Para, IBAN veya telefon numarası: Mesajda “IBAN numarası” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "IBAN numarası"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Borcunuz 1.250,00 TL olarak hesaplandı",
+  "normalized": "borcunuz 1 250 00 tl olarak hesaplandi",
+  "urls_found": [],
+  "score": 25,
+  "level": "suspicious",
+  "steps": [
+   "Korkutma / tehdit: Mesajda “borcunuz” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Para, IBAN veya telefon numarası: Mesajda “para tutarı” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "borcunuz"
+    ]
+   },
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "para tutarı"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Hemen 0555 123 45 67 numarasını arayın",
+  "normalized": "hemen 0555 123 45 67 numarasini arayin",
+  "urls_found": [],
+  "score": 25,
+  "level": "suspicious",
+  "steps": [
+   "Aciliyet hissi yaratma: Mesajda “hemen” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Para, IBAN veya telefon numarası: Mesajda “telefon numarası” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen"
+    ]
+   },
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "telefon numarası"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Saat 10.30'da derste görüşürüz",
+  "normalized": "saat 10 30 da derste gorusuruz",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "Kargonuz bekliyor, bilgilerinizi güncelleyin: ornek-site.example",
+  "normalized": "kargonuz bekliyor bilgilerinizi guncelleyin ornek site example",
+  "urls_found": [
+   "http://ornek-site.example"
+  ],
+  "score": 45,
+  "level": "suspicious",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Bilgi / tıklama talebi: Mesajda “güncelleyin”, “bilgilerinizi güncelle” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “kargonuz” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "güncelleyin",
+     "bilgilerinizi güncelle"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "kargonuz"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://ornek-site.example",
+    "domain": "ornek-site.example",
+    "official": false,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Yurtiçi Kargo: 123456789 numaralı gönderiniz yola çıktı. Takip: yurticikargo.com",
+  "normalized": "yurtici kargo 123456789 numarali gonderiniz yola cikti takip yurticikargo com",
+  "urls_found": [
+   "http://yurticikargo.com"
+  ],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Kurum taklidi: Mesajda “kargo”, “gönderiniz”, “yurtiçi kargo” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (yurticikargo.com) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın."
+  ],
+  "tactics": [
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "kargo",
+     "gönderiniz",
+     "yurtiçi kargo"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://yurticikargo.com",
+    "domain": "yurticikargo.com",
+    "official": true,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "PTT: Gönderiniz şubemize ulaşmıştır. Takip için ptt.gov.tr adresini ziyaret edebilirsiniz.",
+  "normalized": "ptt gonderiniz subemize ulasmistir takip icin ptt gov tr adresini ziyaret edebilirsiniz",
+  "urls_found": [
+   "http://ptt.gov.tr"
+  ],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Kurum taklidi: Mesajda “ptt”, “gönderiniz” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (ptt.gov.tr) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın."
+  ],
+  "tactics": [
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "ptt",
+     "gönderiniz"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://ptt.gov.tr",
+    "domain": "ptt.gov.tr",
+    "official": true,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Doğrulama kodunuz: 482913. Bu kodu kimseyle paylaşmayın.",
+  "normalized": "dogrulama kodunuz 482913 bu kodu kimseyle paylasmayin",
+  "urls_found": [],
+  "score": 15,
+  "level": "safe",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “doğrulama kodu” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "doğrulama kodu"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "e-Devlet şifreniz değiştirilmiştir. Bu işlemi siz yapmadıysanız turkiye.gov.tr üzerinden kontrol edin.",
+  "normalized": "e devlet sifreniz degistirilmistir bu islemi siz yapmadiysaniz turkiye gov tr uzerinden kontrol edin",
+  "urls_found": [
+   "http://turkiye.gov.tr"
+  ],
+  "score": 5,
+  "level": "safe",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “şifre” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “e-devlet” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (turkiye.gov.tr) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "e-devlet"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://turkiye.gov.tr",
+    "domain": "turkiye.gov.tr",
+    "official": true,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "e-Devlet şifrenizi güncelleyin: turkiye.gov.tr veya hemen edevlet-giris.xyz",
+  "normalized": "e devlet sifrenizi guncelleyin turkiye gov tr veya hemen edevlet giris xyz",
+  "urls_found": [
+   "http://turkiye.gov.tr",
+   "http://edevlet-giris.xyz"
+  ],
+  "score": 100,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Bilgi / tıklama talebi: Mesajda “şifre”, “güncelleyin”, “şifrenizi güncelleyin” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Aciliyet hissi yaratma: Mesajda “hemen” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Kurum taklidi: Mesajda “edevlet”, “e-devlet” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Resmi adres: Link kurumun resmi sitesine (turkiye.gov.tr) gidiyor. Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Alan adında 'edevlet' geçiyor ama bu adres kurumun resmi sitesi (turkiye.gov.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre",
+     "güncelleyin",
+     "şifrenizi güncelleyin"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "edevlet",
+     "e-devlet"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://turkiye.gov.tr",
+    "domain": "turkiye.gov.tr",
+    "official": true,
+    "flags": []
+   },
+   {
+    "url": "http://edevlet-giris.xyz",
+    "domain": "edevlet-giris.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Alan adında 'edevlet' geçiyor ama bu adres kurumun resmi sitesi (turkiye.gov.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "ZAM GELMEDEN YARARLANIN ANKARA da Aralık ayına özel konut projelerimiz için arayınız www.projeprestij.com 03129112589 sms red mgr red yaz 4609 a gönder",
+  "normalized": "zam gelmeden yararlanin ankara da aralik ayina ozel konut projelerimiz icin arayiniz w projeprestij com 03129112589 sms red mgr red yaz 4609 a gonder",
+  "urls_found": [
+   "http://www.projeprestij.com"
+  ],
+  "score": 45,
+  "level": "suspicious",
+  "steps": [
+   "Reklam mesajı: Mesajın sonunda \"RED yazıp gönder\" gibi bir ret seçeneği var; bu, ticari (reklam) SMS'lerde görülür. Reklam her zaman dolandırıcılık değildir. İstemiyorsanız bu seçenekle listeden çıkabilir ya da numarayı engelleyebilirsiniz.",
+   "Aciliyet hissi yaratma: Mesajda “zam gelmeden” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Satış baskısı / reklam: Mesajda “yararlanın”, “projelerimiz”, “ayına özel” ifadeleri geçiyor. Mesaj size bir şey satmaya ve hemen karar verdirmeye çalışıyor (\"ayına özel\", \"yararlanın\"). Her reklam dolandırıcılık değildir; ama tanımadığınız bir firmaya para veya kimlik bilgisi vermeden önce firmayı kendiniz araştırın.",
+   "Para / ödeme talebi: Mesajda “arayınız” ifadeleri geçiyor. Mesaj sizden para göndermenizi, ödeme yapmanızı ya da bir numarayı aramanızı istiyor. Gerçek kurumlar SMS ile IBAN'a para göndermenizi istemez; ödemeyi her zaman kurumun kendi uygulamasından kontrol edin."
+  ],
+  "tactics": [
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "zam gelmeden"
+    ]
+   },
+   {
+    "label": "Satış baskısı / reklam",
+    "keywords": [
+     "yararlanın",
+     "projelerimiz",
+     "ayına özel"
+    ]
+   },
+   {
+    "label": "Para / ödeme talebi",
+    "keywords": [
+     "arayınız"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://www.projeprestij.com",
+    "domain": "projeprestij.com",
+    "official": false,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Son paragrafı tutarlı yazmışsın, parantezleri de düzelt",
+  "normalized": "son paragrafi tutarli yazmissin parantezleri de duzelt",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "Haftaya Cezayir'e gidiyoruz, depoyu dolarak çıkarız",
+  "normalized": "haftaya cezayir e gidiyoruz depoyu dolarak cikariz",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ },
+ {
+  "text": "Paranız iade edilecek, ödenecek tutarı yatırın",
+  "normalized": "paraniz iade edilecek odenecek tutari yatirin",
+  "urls_found": [],
+  "score": 25,
+  "level": "suspicious",
+  "steps": [
+   "Ödül / hediye vaadi: Mesajda “para” ifadeleri geçiyor. Mesaj size para, hediye veya iade vaat ediyor. Beklemediğiniz bir ödül çoğu zaman kart bilgisi istemek için bir yemdir.",
+   "Para / ödeme talebi: Mesajda “tutar” ifadeleri geçiyor. Mesaj sizden para göndermenizi, ödeme yapmanızı ya da bir numarayı aramanızı istiyor. Gerçek kurumlar SMS ile IBAN'a para göndermenizi istemez; ödemeyi her zaman kurumun kendi uygulamasından kontrol edin.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Ödül / hediye vaadi",
+    "keywords": [
+     "para"
+    ]
+   },
+   {
+    "label": "Para / ödeme talebi",
+    "keywords": [
+     "tutar"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "Av. Mert K.: Aracınıza ait 1.250,00 TL ödenmemiş HGS geçiş ücreti borcunuz bulunmaktadır. 24 saat içinde ödeme yapılmaması halinde hakkınızda icra takibi başlatılacaktır. Ödeme için hemen tıklayın: ptt-hgs-borc-odeme.xyz/sorgula",
+  "normalized": "av mert k araciniza ait 1 250 00 tl odenmemis hgs gecis ucreti borcunuz bulunmaktadir 24 saat icinde odeme yapilmamasi halinde hakkinizda icra takibi baslatilacaktir odeme icin hemen tiklayin ptt hgs borc odeme xyz sorgula",
+  "urls_found": [
+   "http://ptt-hgs-borc-odeme.xyz/sorgula"
+  ],
+  "score": 100,
+  "level": "dangerous",
+  "steps": [
+   "Klasik oltalama kalıbı: Mesajda bir kurum adı, sizden bir şey yapmanızı isteyen bir ifade ve bir link bir arada. Dolandırıcılık mesajlarının en yaygın yapısı budur.",
+   "Korkutma / tehdit: Mesajda “borcunuz”, “icra” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Merak uyandırma: Mesajda “hakkınızda” ifadeleri geçiyor. Mesaj merakınızı kışkırtıyor (\"fotoğrafların paylaşıldı\", \"bu sen misin?\"). Bu tür linkler çoğu zaman casus yazılım (stalkerware) yükletmek için kullanılır.",
+   "Aciliyet hissi yaratma: Mesajda “hemen”, “24 saat”, “saat içinde”, “24 saat içinde”, “hemen tıklayın” ifadeleri geçiyor. Mesaj sizi acele ettirmeye çalışıyor. Dolandırıcılar düşünmeden tıklamanızı ister; gerçek kurumlar genelde size makul bir süre tanır.",
+   "Bilgi / tıklama talebi: Mesajda “tıklayın” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Kurum taklidi: Mesajda “hgs”, “ptt” ifadeleri geçiyor. Mesaj bir kurum adını (kargo, banka, e-Devlet, operatör) kullanıyor. Kurum adı geçmesi mesajın gerçek olduğunu göstermez; linkin gerçekten o kuruma ait olup olmadığına bakmak gerekir.",
+   "Para / ödeme talebi: Mesajda “ücret” ifadeleri geçiyor. Mesaj sizden para göndermenizi, ödeme yapmanızı ya da bir numarayı aramanızı istiyor. Gerçek kurumlar SMS ile IBAN'a para göndermenizi istemez; ödemeyi her zaman kurumun kendi uygulamasından kontrol edin.",
+   "Para, IBAN veya telefon numarası: Mesajda “para tutarı” ifadeleri geçiyor. Mesajda IBAN, para tutarı veya aranması istenen bir telefon numarası var. Dolandırıcılar sizi para göndermeye ya da kendilerini aramaya yönlendirir. Gerçek kurumlar SMS ile IBAN'a para istemez.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Alan adında 'ptt' geçiyor ama bu adres kurumun resmi sitesi (ptt.gov.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "borcunuz",
+     "icra"
+    ]
+   },
+   {
+    "label": "Merak uyandırma",
+    "keywords": [
+     "hakkınızda"
+    ]
+   },
+   {
+    "label": "Aciliyet hissi yaratma",
+    "keywords": [
+     "hemen",
+     "24 saat",
+     "saat içinde",
+     "24 saat içinde",
+     "hemen tıklayın"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "tıklayın"
+    ]
+   },
+   {
+    "label": "Kurum taklidi",
+    "keywords": [
+     "hgs",
+     "ptt"
+    ]
+   },
+   {
+    "label": "Para / ödeme talebi",
+    "keywords": [
+     "ücret"
+    ]
+   },
+   {
+    "label": "Para, IBAN veya telefon numarası",
+    "keywords": [
+     "para tutarı"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://ptt-hgs-borc-odeme.xyz/sorgula",
+    "domain": "ptt-hgs-borc-odeme.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Alan adında 'ptt' geçiyor ama bu adres kurumun resmi sitesi (ptt.gov.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Giriş yapın: http://185.10.10.10/login veya http://user@garanti-bonus.top/x",
+  "normalized": "giris yapin http 185 10 10 10 login veya http useragaranti bonus top x",
+  "urls_found": [
+   "http://user@garanti-bonus.top/x"
+  ],
+  "score": 95,
+  "level": "dangerous",
+  "steps": [
+   "Ödül / hediye vaadi: Mesajda “bonus” ifadeleri geçiyor. Mesaj size para, hediye veya iade vaat ediyor. Beklemediğiniz bir ödül çoğu zaman kart bilgisi istemek için bir yemdir.",
+   "Bilgi / tıklama talebi: Mesajda “giriş yapın” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Link işareti: '.top' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: Linkte '@' işareti var; bu, gerçek adresi gizlemek için kullanılan bir hiledir.",
+   "Link işareti: Alan adında 'garanti' geçiyor ama bu adres kurumun resmi sitesi (garantibbva.com.tr) değil. Kurum taklidi olabilir."
+  ],
+  "tactics": [
+   {
+    "label": "Ödül / hediye vaadi",
+    "keywords": [
+     "bonus"
+    ]
+   },
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "giriş yapın"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://user@garanti-bonus.top/x",
+    "domain": "garanti-bonus.top",
+    "official": false,
+    "flags": [
+     "'.top' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+     "Linkte '@' işareti var; bu, gerçek adresi gizlemek için kullanılan bir hiledir.",
+     "Alan adında 'garanti' geçiyor ama bu adres kurumun resmi sitesi (garantibbva.com.tr) değil. Kurum taklidi olabilir."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Linkler: a1.xyz b2.xyz c3.xyz d4.xyz e5.xyz",
+  "normalized": "linkler ai xyz b2 xyz ce xyz da xyz es xyz",
+  "urls_found": [
+   "http://a1.xyz",
+   "http://b2.xyz",
+   "http://c3.xyz",
+   "http://d4.xyz",
+   "http://e5.xyz"
+  ],
+  "score": 15,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor.",
+   "Link işareti: '.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+  ],
+  "tactics": [],
+  "urls": [
+   {
+    "url": "http://a1.xyz",
+    "domain": "a1.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   },
+   {
+    "url": "http://b2.xyz",
+    "domain": "b2.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   },
+   {
+    "url": "http://c3.xyz",
+    "domain": "c3.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   },
+   {
+    "url": "http://d4.xyz",
+    "domain": "d4.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   },
+   {
+    "url": "http://e5.xyz",
+    "domain": "e5.xyz",
+    "official": false,
+    "flags": [
+     "'.xyz' uzantısı dolandırıcılık sitelerinde sık kullanılıyor."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "Mail: ali@ornek.com, site: https://www.Ornek.com/a?b=1.",
+  "normalized": "mail aliaornek com site https w ornek com a b 1",
+  "urls_found": [
+   "https://www.Ornek.com/a?b=1"
+  ],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı."
+  ],
+  "tactics": [],
+  "urls": [
+   {
+    "url": "https://www.Ornek.com/a?b=1",
+    "domain": "ornek.com",
+    "official": false,
+    "flags": []
+   }
+  ]
+ },
+ {
+  "text": "Tebrikler!!! Çekilişte iPhone KAZANDINIZ 🎉 hediyenizi almak için xn--garant-9za.com adresine girin",
+  "normalized": "tebrikler cekiliste iphone kazandiniz hediyenizi almak icin xn garant 9za com adresine girin",
+  "urls_found": [
+   "http://xn--garant-9za.com"
+  ],
+  "score": 45,
+  "level": "suspicious",
+  "steps": [
+   "Ödül / hediye vaadi: Mesajda “çekiliş”, “kazandınız”, “hediye” ifadeleri geçiyor. Mesaj size para, hediye veya iade vaat ediyor. Beklemediğiniz bir ödül çoğu zaman kart bilgisi istemek için bir yemdir.",
+   "Link işareti: Alan adında gerçek bir siteyi taklit edebilen özel karakterler var (punycode)."
+  ],
+  "tactics": [
+   {
+    "label": "Ödül / hediye vaadi",
+    "keywords": [
+     "çekiliş",
+     "kazandınız",
+     "hediye"
+    ]
+   }
+  ],
+  "urls": [
+   {
+    "url": "http://xn--garant-9za.com",
+    "domain": "xn--garant-9za.com",
+    "official": false,
+    "flags": [
+     "Alan adında gerçek bir siteyi taklit edebilen özel karakterler var (punycode)."
+    ]
+   }
+  ]
+ },
+ {
+  "text": "İSTANBUL IŞIK şehri, Ş1FRENİZİ girin, b.l.o.k.e",
+  "normalized": "istanbul isik sehri sifrenizi girin bloke",
+  "urls_found": [],
+  "score": 30,
+  "level": "suspicious",
+  "steps": [
+   "Bilgi / tıklama talebi: Mesajda “şifre” ifadeleri geçiyor. Mesaj sizden bir linke tıklamanızı, bilgi güncellemenizi veya şifre/kod paylaşmanızı istiyor. Gerçek kurumlar şifrenizi veya doğrulama kodunuzu SMS ile istemez.",
+   "Korkutma / tehdit: Mesajda “bloke” ifadeleri geçiyor. Mesaj bir şey kaybedeceğinizi veya başınızın belaya gireceğini söyleyerek korku yaratıyor. Korkan insan daha az sorgular.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [
+   {
+    "label": "Bilgi / tıklama talebi",
+    "keywords": [
+     "şifre"
+    ]
+   },
+   {
+    "label": "Korkutma / tehdit",
+    "keywords": [
+     "bloke"
+    ]
+   }
+  ],
+  "urls": []
+ },
+ {
+  "text": "",
+  "normalized": "",
+  "urls_found": [],
+  "score": 0,
+  "level": "safe",
+  "steps": [
+   "Mesajın metninde bilinen bir manipülasyon taktiği bulunamadı.",
+   "Mesajda link bulunamadı. Yine de sizden bilgi veya para isteyen mesajlara dikkat edin."
+  ],
+  "tactics": [],
+  "urls": []
+ }
+]
