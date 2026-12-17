@@ -9,6 +9,10 @@ kullanıyoruz:
 """
 
 import json
+import os
+import threading
+import time
+from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
 
@@ -31,6 +35,41 @@ DEFAULT_SETTINGS = {
 }
 
 
+LOCK_TIMEOUT = 5   # Kilidi en fazla bu kadar saniye bekle
+LOCK_STALE = 30    # Bundan eski kilit dosyası, çöken bir programdan kalmıştır; silinir
+
+
+@contextmanager
+def _locked(path: Path):
+    """Aynı dosyayı aynı anda iki programın (web sitesi ve api.py) değiştirmesini engeller.
+
+    "oku -> değiştir -> yaz" adımları arasında başka biri dosyaya yazarsa bir kayıt
+    kaybolabilir. Bunu önlemek için dosyanın yanında bir .lock dosyası oluşturuyoruz;
+    bu dosya varken diğer program bekler.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock = path.with_name(path.name + ".lock")
+    deadline = time.monotonic() + LOCK_TIMEOUT
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            break
+        except FileExistsError:
+            try:
+                if time.time() - lock.stat().st_mtime > LOCK_STALE:
+                    lock.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"{path.name} dosyası başka bir işlem tarafından kullanılıyor.")
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def _read(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -40,9 +79,18 @@ def _read(path: Path, default):
 
 def _write(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
+    # Her yazma kendi geçici dosyasını kullanır; iki program aynı .tmp dosyasına yazmasın
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(path)  # Yazma yarıda kalırsa dosya bozulmasın diye
+    for attempt in range(20):
+        try:
+            tmp.replace(path)  # Yazma yarıda kalırsa dosya bozulmasın diye
+            return
+        except PermissionError:  # Windows: dosya o an başka biri tarafından okunuyor
+            if attempt == 19:
+                tmp.unlink(missing_ok=True)
+                raise
+            time.sleep(0.05)
 
 
 # --- Sözlük ---
@@ -56,16 +104,17 @@ def save_dictionary(data: dict, path: Path = DICTIONARY_FILE) -> None:
 
 # --- Bildirimler ---
 def add_report(text: str, level: str, comment: str = "", path: Path = REPORTS_FILE) -> None:
-    reports = _read(path, [])
-    reports.append({
-        "id": max((r["id"] for r in reports), default=0) + 1,
-        "time": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "message": text,
-        "system_result": level,
-        "comment": comment,
-        "reviewed": False,
-    })
-    _write(path, reports)
+    with _locked(path):
+        reports = _read(path, [])
+        reports.append({
+            "id": max((r["id"] for r in reports), default=0) + 1,
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "message": text,
+            "system_result": level,
+            "comment": comment,
+            "reviewed": False,
+        })
+        _write(path, reports)
 
 
 def load_reports(path: Path = REPORTS_FILE) -> list[dict]:
@@ -73,21 +122,23 @@ def load_reports(path: Path = REPORTS_FILE) -> list[dict]:
 
 
 def mark_reviewed(report_id: int, path: Path = REPORTS_FILE) -> None:
-    reports = _read(path, [])
-    for r in reports:
-        if r["id"] == report_id:
-            r["reviewed"] = True
-    _write(path, reports)
+    with _locked(path):
+        reports = _read(path, [])
+        for r in reports:
+            if r["id"] == report_id:
+                r["reviewed"] = True
+        _write(path, reports)
 
 
 # --- İstatistik ---
 def record_analysis(level: str, path: Path = STATS_FILE) -> None:
-    stats = _read(path, {"total": 0, "by_level": {}, "by_day": {}})
-    today = date.today().isoformat()
-    stats["total"] += 1
-    stats["by_level"][level] = stats["by_level"].get(level, 0) + 1
-    stats["by_day"][today] = stats["by_day"].get(today, 0) + 1
-    _write(path, stats)
+    with _locked(path):
+        stats = _read(path, {"total": 0, "by_level": {}, "by_day": {}})
+        today = date.today().isoformat()
+        stats["total"] += 1
+        stats["by_level"][level] = stats["by_level"].get(level, 0) + 1
+        stats["by_day"][today] = stats["by_day"].get(today, 0) + 1
+        _write(path, stats)
 
 
 def load_stats(path: Path = STATS_FILE) -> dict:

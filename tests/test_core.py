@@ -4,8 +4,11 @@ Bu testler internete çıkmaz; link açma ve VirusTotal için sahte (fake)
 nesneler kullanır. Böylece her zaman aynı sonucu verir.
 """
 
+import threading
+
 import pytest
 
+from trickclick import storage
 from trickclick.analyzer import (DANGEROUS, MAX_ONLINE_URLS, SAFE, SUSPICIOUS, analyze_message,
                                  check_url_flags)
 from trickclick.storage import load_dictionary
@@ -288,6 +291,26 @@ def test_official_link_does_not_hide_fake_one(dictionary):
     sms = "e-Devlet şifrenizi güncelleyin: turkiye.gov.tr veya hemen edevlet-giris.xyz"
     r = analyze_message(sms, dictionary, follow_links=False)
     assert r.level in (SUSPICIOUS, DANGEROUS)
+
+
+# ---------------- storage (aynı anda yazma)
+def test_concurrent_writes_do_not_lose_records(tmp_path):
+    stats_file, reports_file = tmp_path / "stats.json", tmp_path / "reports.json"
+
+    def work():
+        for _ in range(25):
+            storage.record_analysis("safe", path=stats_file)
+            storage.add_report("mesaj", "safe", path=reports_file)
+
+    threads = [threading.Thread(target=work) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert storage.load_stats(stats_file)["total"] == 100
+    reports = storage.load_reports(reports_file)
+    assert len(reports) == 100 and len({r["id"] for r in reports}) == 100
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["reports.json", "stats.json"]  # .tmp/.lock kalmadı
 
 
 # ---------------- reklam / satış baskısı mesajları

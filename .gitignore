@@ -5,6 +5,7 @@
 data/reports.json
 data/stats.json
 data/*.tmp
+data/*.lock
 
 # Python
 __pycache__/
