@@ -11,7 +11,7 @@ from trickclick.storage import load_dictionary
 from trickclick.text_utils import normalize, turkish_lower
 from trickclick.threat_analyzer import ThreatAnalyzer
 from trickclick.url_extractor import extract_urls, get_domain
-from trickclick.url_resolver import ResolveResult
+from trickclick.url_resolver import BLOCKED_MESSAGE, ResolveResult, is_public_host, resolve_url
 from trickclick.virustotal_client import VirusTotalClient, VTResult, url_id
 
 
@@ -74,6 +74,59 @@ def test_official_domain_not_flagged(dictionary):
 
 def test_ip_address_flag(dictionary):
     assert any("IP" in f[0] for f in check_url_flags("http://185.10.10.10/login", dictionary))
+
+
+# ---------------- url_resolver (yerel ağ koruması, sahte HTTP cevaplarıyla)
+class FakeRedirect:
+    def __init__(self, location=None):
+        self.headers = {"Location": location} if location else {}
+        self.is_redirect = location is not None
+
+    def close(self):
+        pass
+
+
+class FakeHttp:
+    def __init__(self, responses):
+        self.responses, self.visited = dict(responses), []
+
+    def get(self, url, **kwargs):
+        self.visited.append(url)
+        return self.responses.get(url, FakeRedirect())
+
+
+def fake_host_check(host):
+    return host not in ("localhost", "192.168.1.1")
+
+
+def test_resolver_follows_public_redirects():
+    http = FakeHttp({"http://bit.ly/a": FakeRedirect("https://site.xyz/odeme")})
+    r = resolve_url("http://bit.ly/a", session=http, host_check=fake_host_check)
+    assert (r.final_url, r.chain, r.error) == ("https://site.xyz/odeme", ["http://bit.ly/a", "https://site.xyz/odeme"], None)
+
+
+def test_resolver_blocks_private_address():
+    http = FakeHttp({})
+    r = resolve_url("http://192.168.1.1/admin", session=http, host_check=fake_host_check)
+    assert r.error == BLOCKED_MESSAGE and http.visited == []
+
+
+def test_resolver_blocks_redirect_to_private_address():
+    http = FakeHttp({"http://bit.ly/a": FakeRedirect("http://localhost:8501/")})
+    r = resolve_url("http://bit.ly/a", session=http, host_check=fake_host_check)
+    assert r.error == BLOCKED_MESSAGE and http.visited == ["http://bit.ly/a"]
+
+
+def test_resolver_too_many_redirects():
+    http = FakeHttp({"http://a.xyz/": FakeRedirect("http://a.xyz/")})
+    r = resolve_url("http://a.xyz/", session=http, host_check=fake_host_check, max_redirects=3)
+    assert "çok fazla" in r.error
+
+
+@pytest.mark.parametrize("host, public", [("127.0.0.1", False), ("10.0.0.5", False),
+                                          ("169.254.169.254", False), ("::1", False), ("8.8.8.8", True)])
+def test_is_public_host(host, public):
+    assert is_public_host(host) is public
 
 
 # ---------------- analyzer (sahte link çözücü ve VirusTotal ile)
