@@ -7,7 +7,9 @@
 """
 
 import base64
+import hmac
 import os
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +25,7 @@ load_dotenv()
 
 ICON_PATH = Path(__file__).parent / "assets" / "cursor.png"  # Başka bir ikon için bu dosyayı değiştirin
 MUTED = "#6B5A61"  # Slogan ve açıklama yazılarının rengi
+DEFAULT_ADMIN_PASSWORD = "degistir-beni"  # .env.example'daki örnek şifre; kullanılırsa uyarı gösterilir
 
 # Logo boyutu, rengi, hizası ve slogan Yönetim Paneli > Görünüm sekmesinden değiştirilir
 # (data/settings.json). Varsayılan değerler trickclick/storage.py içindeki DEFAULT_SETTINGS'te.
@@ -186,11 +189,15 @@ def admin_login() -> bool:
     if not password:
         st.warning("Yönetim paneli için .env dosyasında ADMIN_PASSWORD tanımlanmalı.")
         return False
+    if password == DEFAULT_ADMIN_PASSWORD:
+        st.warning("Yönetici şifresi hâlâ .env.example'daki örnek şifre. Lütfen .env dosyasında "
+                   "ADMIN_PASSWORD değerini değiştirin.")
     if st.session_state.get("is_admin"):
         return True
     entered = st.text_input("Yönetici şifresi", type="password")
     if st.button("Giriş"):
-        if entered == password:
+        # compare_digest: karşılaştırma süresinden şifre tahmin edilemesin diye
+        if hmac.compare_digest(entered.encode(), password.encode()):
             st.session_state.is_admin = True
             st.rerun()
         else:
@@ -248,7 +255,6 @@ def reports_tab():
 def status_tab():
     vt = get_vt_client()
     stats = storage.load_stats()
-    from datetime import date
     c1, c2, c3 = st.columns(3)
     c1.metric("Toplam analiz", stats["total"])
     c2.metric("Bugün", stats["by_day"].get(date.today().isoformat(), 0))
