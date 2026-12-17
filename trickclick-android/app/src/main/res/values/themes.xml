@@ -5,6 +5,10 @@
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSecondary">@color/pink</item>
         <item name="android:windowBackground">@color/bg</item>
-        <item name="android:statusBarColor">@color/berry</item>
+        <!-- Üst ve alt çubuklar arka planla aynı renk, simgeler koyu (Android 15+ bunu SystemBars.kt ile yapar) -->
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

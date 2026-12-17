@@ -173,6 +173,14 @@ def test_scam_message_is_dangerous(dictionary):
     assert any("Gizlenmiş hedef" in s for s in r.steps)
 
 
+def test_same_site_redirect_is_not_hidden_target(dictionary):
+    def same_site(url):
+        return ResolveResult(url, "https://www.ptt.gov.tr/", [url, "https://www.ptt.gov.tr/"])
+
+    r = analyze_message("Takip için ptt.gov.tr", dictionary, resolver=same_site)
+    assert not any("Gizlenmiş hedef" in s for s in r.steps)
+
+
 def test_only_first_links_are_checked_online(dictionary):
     opened = []
 

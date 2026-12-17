@@ -185,7 +185,10 @@ object Analyzer {
             }
             if (u.resolveError != null) {
                 steps.add("**Link kontrolü:** ${u.originalUrl} açılamadı. ${u.resolveError}")
-            } else if (u.chain.size > 1) {
+            }
+            // Yönlendirme yarıda kalsa bile öğrenilen gerçek hedefi göster. Aynı sitenin kendi içindeki
+            // yönlendirmesi (http://ptt.gov.tr -> https://www.ptt.gov.tr) "gizlenmiş hedef" sayılmaz.
+            if (u.chain.size > 1 && UrlExtractor.getDomain(u.originalUrl) != u.domain) {
                 steps.add("**Gizlenmiş hedef:** ${u.originalUrl} linki sizi aslında " +
                     "**${u.domain}** adresine götürüyor (${u.chain.size - 1} yönlendirme).")
             }

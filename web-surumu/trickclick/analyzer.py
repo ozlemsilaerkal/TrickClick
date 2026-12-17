@@ -174,7 +174,8 @@ def _build_steps(tactics: list[TacticMatch], urls: list[UrlReport], text: str = 
                          "Bu, mesajın gerçek olma ihtimalini artırır; yine de şifrenizi kimseyle paylaşmayın.")
         if u.resolve_error:
             steps.append(f"**Link kontrolü:** {u.original_url} açılamadı. {u.resolve_error}")
-        elif len(u.chain) > 1:
+        elif len(u.chain) > 1 and get_domain(u.original_url) != u.domain:
+            # Aynı sitenin kendi içindeki yönlendirmesi (http://ptt.gov.tr -> https://www.ptt.gov.tr) sayılmaz
             steps.append(f"**Gizlenmiş hedef:** {u.original_url} linki sizi aslında "
                          f"**{u.domain}** adresine götürüyor ({len(u.chain) - 1} yönlendirme).")
         for text, _ in u.flags:

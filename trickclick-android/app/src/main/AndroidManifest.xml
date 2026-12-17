@@ -19,9 +19,12 @@
         android:usesCleartextTraffic="true">
         <!-- usesCleartextTraffic: dolandırıcı linklerinin çoğu "http://" ile başlar; gerçek adreslerini bulabilmek için gerekli -->
 
+        <!-- singleTop: uygulama açıkken "Paylaş" ile yeni bir metin gelirse açık ekrana iletilsin
+             (yoksa Android sadece mevcut ekranı öne getiriyor ve yeni metin kontrol edilmiyordu) -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

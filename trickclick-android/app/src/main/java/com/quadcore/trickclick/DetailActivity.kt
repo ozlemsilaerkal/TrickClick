@@ -1,6 +1,7 @@
 package com.quadcore.trickclick
 
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -30,6 +31,7 @@ class DetailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
+        fitSystemBars()
         content = findViewById(R.id.content)
 
         val message = Store.find(this, intent.getLongExtra(EXTRA_ID, -1))
@@ -61,7 +63,11 @@ class DetailActivity : AppCompatActivity() {
 
         // 2) Mesajın kendisi
         addTitle("Mesaj")
-        addText(if (m.sender.isNotBlank()) "Gönderen: ${m.sender}" else "Elle kontrol edildi", 13f, muted = true)
+        addText(when {
+            m.sender.isNotBlank() -> "Gönderen: ${m.sender}"
+            m.source == "share" -> "Başka bir uygulamadan paylaşıldı"
+            else -> "Elle kontrol edildi"
+        }, 13f, muted = true)
         addText(m.text, 15f)
 
         val result = m.result ?: return
@@ -105,6 +111,7 @@ class DetailActivity : AppCompatActivity() {
         // 6) Yanlış sonuç bildir
         val reportButton = Button(this).apply {
             text = getString(R.string.report_wrong)
+            isAllCaps = false  // Otomatik büyük harf Türkçe "i"yi "I" yapıyordu ("BILDIR")
             setOnClickListener { askReport(m) }
         }
         content.addView(reportButton, matchWidth().apply { topMargin = dp(20) })
@@ -131,8 +138,11 @@ class DetailActivity : AppCompatActivity() {
                     .setType("text/plain")
                     .putExtra(Intent.EXTRA_SUBJECT, "TrickClick yanlış sonuç bildirimi")
                     .putExtra(Intent.EXTRA_TEXT, body)
+                val chooser = Intent.createChooser(send, getString(R.string.report_wrong))
+                    // Listede TrickClick'in kendisi çıkmasın (bildirimi yanlışlıkla kendine paylaşmasın)
+                    .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this, MainActivity::class.java)))
                 try {
-                    startActivity(Intent.createChooser(send, getString(R.string.report_wrong)))
+                    startActivity(chooser)
                 } catch (e: ActivityNotFoundException) {
                     Toast.makeText(this, "Paylaşabilecek bir uygulama bulunamadı", Toast.LENGTH_SHORT).show()
                 }

@@ -9,6 +9,7 @@ import java.net.InetAddress
 import java.net.SocketTimeoutException
 import java.net.URL
 import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 
 /** Bir linki açmanın sonucu: son adres ve geçilen tüm adresler. */
 data class ResolveResult(
@@ -116,11 +117,16 @@ object UrlResolver {
             "Siteye bağlanılamadı (site kapalı veya adres mevcut değil)."
         } catch (e: ConnectException) {
             "Siteye bağlanılamadı (site kapalı veya adres mevcut değil)."
+        } catch (e: SSLException) {
+            "Sitenin güvenlik sertifikası doğrulanamadı; bağlantı güvenli kurulamadı."
         } catch (e: IOException) {
-            "Link açılamadı: ${e.javaClass.simpleName}"
+            "Link açılamadı (bağlantı hatası)."
         } catch (e: IllegalArgumentException) {
             "Link açılamadı: geçersiz adres"
         }
-        return ResolveResult(url, url, listOf(url), error)
+        // Yarıda kalan bir yönlendirme zincirinde, o ana kadar öğrenilen gerçek adresi koru:
+        // link kısaltıcı bizi bir yere yönlendirdiyse o adres yine incelenebilsin.
+        return if (chain.size > 1) ResolveResult(url, current, chain, error)
+               else ResolveResult(url, url, listOf(url), error)
     }
 }

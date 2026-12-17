@@ -62,6 +62,16 @@ class EngineTest {
     }
 
     @Test
+    fun resolverKeepsTargetWhenCertificateFails() {
+        val r = UrlResolver.resolve("http://bit.ly/a", hostCheck = ::fakeHostCheck, open = { u, _ ->
+            if (u == "http://bit.ly/a") 301 to "https://kotu-site.xyz/" else throw javax.net.ssl.SSLHandshakeException("x")
+        })
+        assertEquals("https://kotu-site.xyz/", r.finalUrl)  // Gerçek hedef kaybolmadı
+        assertEquals(2, r.chain.size)
+        assertTrue(r.error!!.contains("sertifika"))
+    }
+
+    @Test
     fun resolverRejectsNonHttpSchemes() {
         val r = UrlResolver.resolve("file:///etc/passwd", open = FakeHttp(emptyMap())::open, hostCheck = { true })
         assertEquals(UrlResolver.BLOCKED_MESSAGE, r.error)
@@ -146,6 +156,13 @@ class EngineTest {
         assertEquals("ptt-teslimat.xyz", r.urls[0].domain)
         assertTrue(r.steps.any { "Gizlenmiş hedef" in it })
         assertTrue(r.steps.any { "12 tanesi" in it })
+    }
+
+    @Test
+    fun sameSiteRedirectIsNotHiddenTarget() {
+        val r = Analyzer.analyze("Takip için ptt.gov.tr", dictionary,
+            resolver = { ResolveResult(it, "https://www.ptt.gov.tr/", listOf(it, "https://www.ptt.gov.tr/")) })
+        assertFalse(r.steps.any { "Gizlenmiş hedef" in it })
     }
 
     @Test
