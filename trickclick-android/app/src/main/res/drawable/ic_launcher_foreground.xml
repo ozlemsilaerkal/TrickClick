@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Basit imleç ikonu: pembe ok ve üç bordo çizgi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FB90B9"
+        android:pathData="M44,38 L44,76 L54,66 L61,80 L68,77 L61,63 L75,63 Z" />
+    <path android:strokeColor="#842121" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M40,34 L34,28 M47,31 L47,23 M33,41 L25,41" />
+</vector>

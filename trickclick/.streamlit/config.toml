@@ -1,0 +1,7 @@
+# Streamlit'in genel renk teması (butonlar, kaydırıcılar, linkler, kutular)
+[theme]
+base = "light"
+primaryColor = "#890F36"
+backgroundColor = "#FFFAFB"
+secondaryBackgroundColor = "#F7E6EA"
+textColor = "#2B1A21"

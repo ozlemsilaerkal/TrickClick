@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="berry">#842121</color>
+    <color name="berry_dark">#5E1515</color>
+    <color name="pink">#FB90B9</color>
+    <color name="bg">#FFF8F3</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#2B1A21</color>
+    <color name="muted">#7A5B5E</color>
+    <color name="safe">#1F6B4A</color>
+    <color name="safe_bg">#CFEFE2</color>
+    <color name="suspicious">#8A5A00</color>
+    <color name="suspicious_bg">#FFE9A8</color>
+    <color name="dangerous">#B3261E</color>
+    <color name="dangerous_bg">#FDE2E1</color>
+</resources>

@@ -1,0 +1,18 @@
+# Gizli bilgiler
+.env
+
+# Çalışırken oluşan veri dosyaları (sözlük hariç)
+data/reports.json
+data/stats.json
+data/*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Editör
+.vscode/
+.DS_Store
