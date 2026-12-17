@@ -20,10 +20,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.quadcore.trickclick.account.Auth
+import com.quadcore.trickclick.account.UserAccount
 import kotlin.concurrent.thread
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_WELCOME = "welcome"  // Girişten sonra gösterilen "yeni hesap / tekrar hoş geldiniz" mesajı
+    }
+
+    /** Giriş yapmış kullanıcı. Bu ekrandaki her kayıt işlemi bu kullanıcının hesabına yapılır. */
+    private lateinit var account: UserAccount
     private lateinit var manualInput: EditText
     private lateinit var progress: ProgressBar
     private lateinit var emptyText: TextView
@@ -39,6 +47,17 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Giriş gerektiren ekran. Giriş yapılmamışsa giriş ekranına gidilir; "Paylaş" ile metin
+        // geldiyse kaybolmasın diye giriş ekranına taşınır ve girişten sonra kontrol edilir.
+        val current = Auth.currentAccount(this)
+        if (current == null) {
+            val shared = intent?.takeIf { it.action == Intent.ACTION_SEND }?.getStringExtra(Intent.EXTRA_TEXT)
+            Auth.openSignIn(this, sharedText = shared)
+            return
+        }
+        account = current
+
         setContentView(R.layout.activity_main)
         fitSystemBars()
         Notifier.createChannel(this)
@@ -48,13 +67,26 @@ class MainActivity : AppCompatActivity() {
         progress = findViewById(R.id.progress)
         emptyText = findViewById(R.id.emptyText)
 
+        // Giriş yapan kullanıcının adı ve e-postası
+        findViewById<TextView>(R.id.accountName).text = getString(R.string.hello, account.name)
+        findViewById<TextView>(R.id.accountEmail).text = account.email
+        findViewById<TextView>(R.id.welcomeText).apply {
+            val welcome = intent.getStringExtra(EXTRA_WELCOME)
+            text = welcome.orEmpty()
+            visibility = if (welcome.isNullOrBlank()) View.GONE else View.VISIBLE
+        }
+        findViewById<Button>(R.id.signOutButton).setOnClickListener {
+            Auth.signOut(this)
+            Auth.openSignIn(this, getString(R.string.signed_out))
+        }
+
         findViewById<TextView>(R.id.engineStatus).setText(
             if (Engine.virusTotal.enabled) R.string.status_vt_on else R.string.status_vt_off
         )
         findViewById<Button>(R.id.checkButton).setOnClickListener { checkManual("manual") }
         findViewById<Button>(R.id.scanButton).setOnClickListener { scanInbox() }
         findViewById<Button>(R.id.clearButton).setOnClickListener {
-            Store.clear(this)
+            Store.clear(this, account.uid)
             refreshList()
         }
 
@@ -75,6 +107,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Oturum kapandıysa veya başka bir kullanıcıya geçildiyse bu ekran eski kullanıcıyla açık kalmasın
+        if (Auth.currentAccount(this)?.uid != account.uid) {
+            Auth.openSignIn(this, "Bu sayfayı görmek için giriş yapın.")
+            return
+        }
         refreshList()  // Arka planda SMS geldiyse liste güncellensin
     }
 
@@ -117,7 +154,7 @@ class MainActivity : AppCompatActivity() {
         }
         setBusy(true)
         thread {
-            val checked = Checker.check(applicationContext, "", text, source)
+            val checked = Checker.check(applicationContext, account.uid, "", text, source)
             runOnUiThread {
                 setBusy(false)
                 manualInput.setText("")
@@ -151,8 +188,8 @@ class MainActivity : AppCompatActivity() {
             var checkedCount = 0
             var risky = 0
             for ((sender, text) in messages.reversed()) {  // eskiden yeniye, böylece en yeni listede en üstte kalır
-                if (text.isBlank() || Store.findByText(applicationContext, sender, text) != null) continue
-                val checked = Checker.check(applicationContext, sender, text, "sms")
+                if (text.isBlank() || Store.findByText(applicationContext, account.uid, sender, text) != null) continue
+                val checked = Checker.check(applicationContext, account.uid, sender, text, "sms")
                 checkedCount++
                 if (checked.level == "dangerous" || checked.level == "suspicious") risky++
             }
@@ -167,7 +204,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshList() {
-        val list = Store.all(this)
+        val list = Store.all(this, account.uid)
         adapter.submit(list)
         emptyText.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
     }

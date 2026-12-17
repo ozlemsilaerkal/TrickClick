@@ -1,5 +1,10 @@
 plugins {
     id("com.android.application") version "9.5.3" apply false
+    // Android Gradle eklentisi Kotlin'i kendisi getirir (2.2). Firebase'in güncel kütüphaneleri Kotlin 2.4 ile
+    // derlendiği için Kotlin derleyicisinin daha yeni sürümünü burada seçiyoruz (uygulamaya ayrıca eklenmez).
+    id("org.jetbrains.kotlin.android") version "2.4.21" apply false
+    // Firebase ayar dosyasını (app/google-services.json) okuyan eklenti; app/build.gradle.kts dosya varsa uygular
+    id("com.google.gms.google-services") version "4.6.0" apply false
 }
 
 // Proje OneDrive (veya benzeri bir eşitleme) klasöründeyse derleme çıktılarını bu klasörün dışına yaz.

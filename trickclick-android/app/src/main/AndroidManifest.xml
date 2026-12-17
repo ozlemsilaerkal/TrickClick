@@ -4,7 +4,7 @@
     <!-- Gelen SMS'i yakalamak ve gelen kutusunu okumak için -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
-    <!-- Kısa linkleri açmak ve VirusTotal'a sormak için -->
+    <!-- Kısa linkleri açmak, VirusTotal'a sormak ve Google ile giriş için -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 13+ bildirim izni -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -36,6 +36,11 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+
+        <!-- "Google ile giriş yap" ekranı. Giriş yapılmamışsa ana ekran ve ayrıntı ekranı buraya yönlendirir. -->
+        <activity
+            android:name=".SignInActivity"
+            android:exported="false" />
 
         <activity
             android:name=".DetailActivity"

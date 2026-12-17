@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.quadcore.trickclick.account.requireAccount
 
 /**
  * Bir mesajın sonucunu ayrıntılı gösterir: seviye, puan, nedenler, linkler ve korunma önerileri.
@@ -28,13 +29,21 @@ class DetailActivity : AppCompatActivity() {
 
     private lateinit var content: LinearLayout
 
+    override fun onResume() {
+        super.onResume()
+        requireAccount()  // Başka bir ekranda çıkış yapıldıysa bu ekran açık kalmasın
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Giriş gerektiren ekran: çıkış yapılmışsa giriş ekranına gönderilir
+        val account = requireAccount() ?: return
         setContentView(R.layout.activity_detail)
         fitSystemBars()
         content = findViewById(R.id.content)
 
-        val message = Store.find(this, intent.getLongExtra(EXTRA_ID, -1))
+        // Sadece giriş yapan kullanıcının kendi mesajları aranır
+        val message = Store.find(this, account.uid, intent.getLongExtra(EXTRA_ID, -1))
         if (message == null) {
             addText("Mesaj bulunamadı.", 16f)
             return

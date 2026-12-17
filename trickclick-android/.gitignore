@@ -6,3 +6,6 @@ local.properties
 *.iml
 captures/
 .DS_Store
+
+# Firebase ayar dosyası: herkes kendi Firebase projesinden indirir (GitHub'a yüklenmez)
+app/google-services.json

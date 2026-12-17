@@ -3,7 +3,7 @@ package com.quadcore.trickclick
 import android.content.Context
 
 /**
- * Bir mesajı analiz edip sonucu kaydeden ortak fonksiyon.
+ * Bir mesajı analiz edip sonucu, giriş yapmış kullanıcının kayıtlarına ekleyen ortak fonksiyon.
  * Hem gelen SMS (SmsReceiver) hem de elle kontrol ve gelen kutusu taraması bunu kullanır.
  * İnternete çıkabildiği için arka plan thread'inde çağrılmalı.
  */
@@ -21,6 +21,7 @@ object Checker {
 
     fun check(
         context: Context,
+        uid: String,
         sender: String,
         text: String,
         source: String,
@@ -34,7 +35,7 @@ object Checker {
             CheckedMessage(id, sender, text, source, System.currentTimeMillis(), null,
                 "Mesaj kontrol edilemedi: ${e.message ?: e.javaClass.simpleName}")
         }
-        Store.save(context, message)
+        Store.save(context, uid, message)
         return message
     }
 }
